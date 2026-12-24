@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chat — BARRO</title><link rel="stylesheet" href="style.css?v=barro1"></head><body>
+<header><div class="logo"><a href="index.html">BARRO</a></div><nav><a class="navbtn" href="conta.html">Entrar</a><a class="navbtn alt" href="encomenda.html">Encomenda<span id="encCount"></span></a></nav></header>
+<main class="wrap" style="max-width:680px"><h1>Chat</h1><p>Fale connosco sobre cores, entrega e pagamento.</p><div id="gate"></div><div id="chatHist"></div>
+<form id="chatForm" onsubmit="enviarChat(event)"><label>Mensagem</label><textarea name="texto" required rows="4"></textarea><button class="btn">Enviar</button></form><p id="chatMsg"></p></main>
+<footer><div class="logo">BARRO</div><p>Loiça de grés feita à mão · Maputo · M-Pesa e e-Mola</p><p class="flinks"><a href="conta.html">Conta</a><a href="chat.html">Chat</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a></p></footer>
+<script src="produtos.js"></script><script src="supabase.js"></script><script src="app.js"></script>
+<script>if(!logado()){chatForm.style.display='none';gate.innerHTML='<p>Entre na sua conta para falar connosco.</p><p><a class="btn" href="conta.html?next=chat.html">Entrar ou criar conta</a></p>';}</script></body></html>

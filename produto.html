@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Peça — BARRO</title><link rel="stylesheet" href="style.css?v=barro1"></head><body>
+<header><div class="logo"><a href="index.html">BARRO</a></div><nav><a class="navbtn" href="conta.html">Entrar</a><a class="navbtn alt" href="encomenda.html">Encomenda<span id="encCount"></span></a></nav></header>
+<main class="wrap" style="max-width:1180px"><div class="prod"><div><img class="main" id="foto" alt=""></div>
+<div><p id="cat" style="letter-spacing:.2em;text-transform:uppercase;font-size:11px;color:#8a4a2b;font-weight:700"></p><h1 id="nome"></h1><p id="preco" style="font-size:22px;font-weight:700;color:#8a4a2b"></p>
+<p id="desc" style="line-height:1.65;color:#574d40"></p><label>Cor</label><div class="sizes" id="cores"></div>
+<button class="btn" id="add" style="width:100%">Adicionar à encomenda</button><p id="addMsg"></p>
+<div class="line"><span>Material</span><b>Grés vidrado, pintas de ferro</b></div>
+<div class="line"><span>Proveniência</span><b>BARRO, Maputo</b></div>
+<div class="line"><span>Dimensões</span><b id="dim"></b></div>
+<div class="line"><span>Entrega</span><b>Maputo e províncias</b></div>
+<div class="line"><span>Pagamento</span><b>M-Pesa e e-Mola (pendente)</b></div>
+<div class="line"><span>Garantia</span><b>Troca por defeito de fabrico</b></div></div></div>
+<h2 style="margin:52px 0 20px">Também pode gostar</h2><div class="grid" id="rel"></div></main>
+<footer><div class="logo">BARRO</div><p>Loiça de grés feita à mão · Maputo · M-Pesa e e-Mola</p><p class="flinks"><a href="conta.html">Conta</a><a href="chat.html">Chat</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a></p></footer>
+<script src="produtos.js"></script><script src="supabase.js"></script><script src="app.js"></script>
+<script>
+let id=+new URLSearchParams(location.search).get('id')||1;let p=window.produtos.find(x=>x.id===id)||window.produtos[0];let cor='Terracota';
+foto.src=p.img;foto.alt=p.nome;nome.textContent=p.nome;cat.textContent=p.cat;preco.textContent=fmt(p.preco);dim.textContent=p.dim;
+desc.textContent=p.nome+' em grés feito à mão, com pintas de ferro e rebordo sem vidrado. Vai à máquina de lavar e ao micro-ondas.';
+cores.innerHTML=['Terracota','Azeitona','Grafite','Creme'].map(s=>`<button class="${s===cor?'sel':''}" onclick="cor='${s}';document.querySelectorAll('#cores button').forEach(b=>b.classList.toggle('sel',b.textContent==='${s}'))">${s}</button>`).join('');
+add.onclick=()=>adicionar(p.id,cor);
+let rels=window.produtos.filter(x=>x.cat===p.cat&&x.id!==p.id);
+if(rels.length<4)rels=rels.concat(window.produtos.filter(x=>x.cat!==p.cat&&x.id!==p.id));
+rel.innerHTML=rels.slice(0,4).map(card).join('');
+</script></body></html>
