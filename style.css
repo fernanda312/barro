@@ -10,7 +10,7 @@ header nav:last-child{display:flex;gap:8px;justify-content:flex-end}
 .navbtn.alt{background:#b4552d;border-color:#b4552d;color:#fff}
 .hero{position:relative;height:min(86vh,680px);min-height:460px;overflow:hidden;background:#e9dfcf}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
-.hero .cap{position:absolute;left:34px;bottom:38px;max-width:min(540px,calc(100% - 48px));color:#262019}
+.hero .cap{position:absolute;left:34px;bottom:38px;max-width:min(540px,calc(100% - 48px));color:#262019;background:rgba(247,241,230,.92);padding:28px 30px}
 .hero h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(36px,5.4vw,62px);line-height:1.04;margin:0 0 14px}
 .hero p{font-size:16px;line-height:1.55;margin:0 0 22px;max-width:440px}
 .btn{display:inline-block;background:#b4552d;color:#fff;padding:15px 34px;border:2px solid #b4552d;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;text-align:center}
@@ -75,7 +75,7 @@ label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:7
  .hnav{display:none}.logo{font-size:20px;text-align:left;padding-left:0}
  .navbtn{min-height:38px;padding:9px 13px;font-size:11px}
  .hero{height:min(76svh,580px);min-height:440px}
- .hero .cap{left:18px;right:18px;bottom:24px}
+ .hero .cap{left:14px;right:14px;bottom:14px;padding:20px}
  section{padding:36px 14px}
  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px;padding-top:24px}
  .tiles.two,.tiles.three{grid-template-columns:1fr}
