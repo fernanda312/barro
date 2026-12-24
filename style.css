@@ -92,3 +92,41 @@ label{font-size:10px;color:#000;letter-spacing:.14em;text-transform:uppercase;fo
  .prod{grid-template-columns:1fr;gap:24px}
  .fcols{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Transições e animações elegantes */
+html{scroll-behavior:smooth}
+body{animation:pageIn .7s ease both}
+@keyframes pageIn{from{opacity:0}to{opacity:1}}
+@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.hero img{animation:heroZoom 16s ease-in-out infinite alternate;will-change:transform}
+.hero .cap{animation:riseIn 1s cubic-bezier(.22,.61,.36,1) .25s both}
+.hero .cap h1{animation:riseIn 1s cubic-bezier(.22,.61,.36,1) .4s both}
+.hero .cap p{animation:riseIn 1s cubic-bezier(.22,.61,.36,1) .55s both}
+.hero .cap .btn{animation:riseIn 1s cubic-bezier(.22,.61,.36,1) .7s both}
+.fullbleed>img{animation:heroZoom 20s ease-in-out infinite alternate;will-change:transform}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.22,.61,.36,1),transform .9s cubic-bezier(.22,.61,.36,1)}
+.reveal.in{opacity:1;transform:translateY(0)}
+.tile,.card{overflow:hidden}
+.tile img,.card img,.splitimg img{transition:transform 1.1s cubic-bezier(.22,.61,.36,1),opacity .6s ease}
+.tile:hover img,.card:hover img{transform:scale(1.045)}
+.tile span,.tile em,.card h3,.price{transition:opacity .35s ease,transform .35s ease}
+.tile:hover span,.card:hover h3{transform:translateY(-2px)}
+.btn,.navbtn,.sizes button,.line button{transition:background-color .35s ease,color .35s ease,border-color .35s ease,transform .35s ease,box-shadow .35s ease}
+.btn:hover,.navbtn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.16)}
+.btn:active,.navbtn:active{transform:translateY(0)}
+.hnav a,.more,.fcols a,.flinks a{transition:opacity .3s ease}
+.hnav a:hover,.more:hover,.fcols a:hover,.flinks a:hover{opacity:.55}
+.swatches i{transition:transform .5s cubic-bezier(.22,.61,.36,1)}
+.swatches div:hover i{transform:scale(1.12)}
+.dots i{transition:transform .35s ease}
+.card:hover .dots i{transform:scale(1.18)}
+header{transition:box-shadow .4s ease}
+input,select,textarea{transition:border-color .3s ease,box-shadow .3s ease}
+input:focus,select:focus,textarea:focus{outline:none;box-shadow:0 0 0 3px rgba(0,0,0,.12)}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ body,.hero img,.hero .cap,.hero .cap h1,.hero .cap p,.hero .cap .btn,.fullbleed>img{animation:none}
+ .reveal{opacity:1;transform:none;transition:none}
+ .tile img,.card img,.splitimg img,.btn,.navbtn{transition:none}
+}
