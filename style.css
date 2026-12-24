@@ -130,3 +130,44 @@ input:focus,select:focus,textarea:focus{outline:none;box-shadow:0 0 0 3px rgba(0
  .reveal{opacity:1;transform:none;transition:none}
  .tile img,.card img,.splitimg img,.btn,.navbtn{transition:none}
 }
+
+/* Animação visível — hero, secções e cards (barro7) */
+.announce{overflow:hidden;white-space:nowrap;padding:9px 0}
+.announce .track{display:inline-flex;gap:64px;padding-right:64px;animation:marquee 22s linear infinite;will-change:transform}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes heroPan{0%{transform:scale(1.18) translate(2.5%,1.5%)}50%{transform:scale(1.08) translate(-1.5%,-1%)}100%{transform:scale(1.18) translate(2.5%,1.5%)}}
+.hero img{animation:heroPan 11s ease-in-out infinite;will-change:transform}
+@keyframes capIn{0%{opacity:0;transform:translateX(-70px)}100%{opacity:1;transform:translateX(0)}}
+.hero .cap{animation:capIn 1.15s cubic-bezier(.16,1,.3,1) .15s both;box-shadow:0 24px 60px rgba(0,0,0,.22)}
+.hero .cap h1,.hero .cap p,.hero .cap .btn{animation:riseIn 1s cubic-bezier(.16,1,.3,1) both}
+.hero .cap h1{animation-delay:.45s}.hero .cap p{animation-delay:.65s}.hero .cap .btn{animation-delay:.85s}
+.hero .cap .btn{position:relative;overflow:hidden}
+.hero .cap .btn::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 2.8s ease-in-out 1.6s infinite}
+@keyframes shine{0%,55%{left:-80%}85%,100%{left:130%}}
+@keyframes scrollHint{0%,100%{transform:translateY(0);opacity:.9}50%{transform:translateY(9px);opacity:.35}}
+.hero::after{content:"↓";position:absolute;right:22px;bottom:20px;z-index:3;width:44px;height:44px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.25);animation:scrollHint 1.7s ease-in-out infinite}
+.reveal{opacity:0;transform:translateY(64px) scale(.965);transition:opacity 1.05s cubic-bezier(.16,1,.3,1),transform 1.05s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:translateY(0) scale(1)}
+.tile img,.card img{transform:scale(1.16);transition:transform 1.5s cubic-bezier(.16,1,.3,1)}
+.tile.in img,.card.in img{transform:scale(1)}
+.tile:hover img,.card:hover img,.tile:active img,.card:active img{transform:scale(1.08)}
+.tile span,.tile em,.card h3,.card .price,.card .dots{opacity:0;transform:translateY(18px);transition:opacity .8s ease .25s,transform .8s cubic-bezier(.16,1,.3,1) .25s}
+.tile.in span,.tile.in em,.card.in h3,.card.in .price,.card.in .dots{opacity:1;transform:translateY(0)}
+h2{position:relative}
+.shead h2::after,section>h2::after{content:"";display:block;height:3px;width:0;background:currentColor;margin-top:10px;transition:width 1.1s cubic-bezier(.16,1,.3,1) .25s}
+section.in .shead h2::after,section.in>h2::after{width:74px}
+@keyframes imgPan{0%{transform:scale(1.16) translateX(2%)}100%{transform:scale(1.16) translateX(-2%)}}
+.fullbleed>img,.splitimg img{animation:imgPan 9s ease-in-out infinite alternate;will-change:transform}
+.splitimg{overflow:hidden}
+.fbcard,.splittxt{transition:opacity 1.05s cubic-bezier(.16,1,.3,1),transform 1.05s cubic-bezier(.16,1,.3,1)}
+.swatches div{opacity:0;transform:translateY(34px) scale(.8);transition:opacity .8s ease,transform .8s cubic-bezier(.34,1.56,.64,1)}
+.swatches div.in{opacity:1;transform:translateY(0) scale(1)}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.badge{animation:floaty 2.4s ease-in-out infinite}
+.vessel p{animation:riseIn 1.2s cubic-bezier(.16,1,.3,1) both}
+.logo a{display:inline-block;animation:riseIn .9s cubic-bezier(.16,1,.3,1) both}
+@media (prefers-reduced-motion:reduce){
+ .announce .track,.hero img,.hero .cap,.hero::after,.fullbleed>img,.splitimg img,.badge{animation:none}
+ .reveal,.tile span,.tile em,.card h3,.card .price,.card .dots,.swatches div{opacity:1;transform:none;transition:none}
+ .tile img,.card img{transform:none}
+}

@@ -6,13 +6,34 @@ function fmt(v){return Number(v).toLocaleString('pt-PT')+' MT'}
 function card(p){return `<a class="card" href="produto.html?id=${p.id}"><div class="ph"><img src="${p.img}" alt="${p.nome}" loading="lazy"></div><h3>${p.nome}</h3><div class="price">${fmt(p.preco)}</div></a>`}
 document.addEventListener('DOMContentLoaded',()=>guardarEnc(enc()));
 
-/* Revelação suave ao rolar, sem mexer a tela */
+/* Animação visível ao rolar + faixa em movimento (barro7) */
 document.addEventListener('DOMContentLoaded',function(){
-  var els=document.querySelectorAll('section,.tile,.card,.split,.fullbleed,.vessel,.fbcard,.splittxt,.swatches div,.wrap');
-  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  els.forEach(function(el,i){el.classList.add('reveal');el.style.transitionDelay=((i%4)*90)+'ms';});
+  var ann=document.querySelector('.announce');
+  if(ann && !ann.querySelector('.track')){
+    var txt=ann.textContent.trim();
+    ann.innerHTML='<span class="track"><span>'+txt+'</span><span>'+txt+'</span><span>'+txt+'</span><span>'+txt+'</span></span>';
+  }
+  var els=document.querySelectorAll('section,.tile,.card,.split,.fullbleed,.vessel,.fbcard,.splittxt,.swatches div,.wrap,footer');
+  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    els.forEach(function(el){el.classList.add('in')}); return;
+  }
+  els.forEach(function(el){
+    el.classList.add('reveal');
+    var sibs=el.parentElement?Array.prototype.indexOf.call(el.parentElement.children,el):0;
+    el.style.transitionDelay=((sibs%4)*140)+'ms';
+  });
   var io=new IntersectionObserver(function(entries){
     entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
-  },{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+  },{threshold:.05,rootMargin:'0px 0px -4% 0px'});
   els.forEach(function(el){io.observe(el);});
+  /* Parallax leve do cartão do hero ao rolar */
+  var cap=document.querySelector('.hero .cap'), ticking=false;
+  if(cap){window.addEventListener('scroll',function(){
+    if(ticking)return; ticking=true;
+    requestAnimationFrame(function(){
+      var y=window.scrollY||0;
+      if(y<700)cap.style.translate='0 '+(y*0.14)+'px';
+      ticking=false;
+    });
+  },{passive:true});}
 });

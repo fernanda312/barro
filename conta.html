@@ -1,11 +1,11 @@
-<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Conta — BARRO</title><link rel="stylesheet" href="style.css?v=barro6"></head><body>
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Conta — BARRO</title><link rel="stylesheet" href="style.css?v=barro7"></head><body>
 <header><div class="logo"><a href="index.html">BARRO</a></div><nav><a class="navbtn" href="conta.html">Entrar</a><a class="navbtn alt" href="encomenda.html">Encomenda<span id="encCount"></span></a></nav></header>
 <main class="wrap" style="max-width:540px"><h1>Conta</h1><p id="estado"></p>
 <form id="f"><label>E-mail</label><input name="email" type="email" required><label>Senha</label><input name="senha" type="password" required minlength="6">
 <button class="btn" style="width:100%">Entrar</button><button class="btn ghost" style="width:100%;margin-top:10px" type="button" id="criar">Criar conta</button></form>
 <p id="msg"></p><div id="hist"></div><button class="btn ghost" id="sair" style="display:none">Sair</button></main>
 <footer><div class="logo">BARRO</div><p>Loiça de grés feita à mão · Maputo · M-Pesa e e-Mola</p><p class="flinks"><a href="conta.html">Conta</a><a href="chat.html">Chat</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a></p></footer>
-<script src="produtos.js"></script><script src="supabase.js"></script><script src="app.js"></script>
+<script src="produtos.js"></script><script src="supabase.js"></script><script src="app.js?v=barro7"></script>
 <script>
 let next=new URLSearchParams(location.search).get('next');
 async function auth(tipo){let fd=new FormData(f);let email=fd.get('email'),senha=fd.get('senha');try{let r=await api('/auth/v1/'+(tipo==='criar'?'signup':'token?grant_type=password'),'POST',{email:email,password:senha});if(r&&r.access_token){localStorage.barro_token=r.access_token;localStorage.barro_email=email;msg.textContent='Sessão iniciada.';if(next)location.href=next;else mostrar();}else msg.textContent='Conta criada. Agora entre com o seu e-mail e senha.';}catch(e){msg.textContent='Não foi possível: '+e.message;}}
